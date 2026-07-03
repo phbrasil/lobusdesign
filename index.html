@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lobus Design — Portfólio</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#d8d9d4;      /* cinza-claro do selo */
+    --paper-2:#e2e3de;
+    --ink:#0a0a0a;        /* preto do monograma */
+    --ink-soft:#2b2b2b;
+    --line:#1a1a1a;
+    --line-faint:rgba(20,20,20,.28);
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --sans:"Jost",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+
+  /* ---- eyebrow / labels like the seal's guide-lines ---- */
+  .eyebrow{
+    font-family:var(--sans);
+    font-weight:400;
+    font-size:.72rem;
+    letter-spacing:.42em;
+    text-transform:uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    color:var(--ink-soft);
+  }
+  .eyebrow::before{
+    content:"";width:44px;height:1px;background:var(--line);display:inline-block;
+  }
+
+  /* ---------------- NAV ---------------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 32px;
+    background:rgba(216,217,212,.72);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s,padding .4s;
+  }
+  nav.scrolled{border-color:var(--line-faint);padding:14px 32px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:38px;height:38px}
+  .brand span{
+    font-family:var(--serif);font-size:1.28rem;font-weight:600;letter-spacing:.02em;
+  }
+  .brand small{
+    font-family:var(--sans);font-size:.58rem;letter-spacing:.4em;
+    text-transform:uppercase;color:var(--ink-soft);display:block;margin-top:2px;
+  }
+  .nav-links{display:flex;gap:38px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+  .nav-links a{position:relative;padding-bottom:3px}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ink);
+    transition:width .35s;
+  }
+  .nav-links a:hover::after{width:100%}
+  .menu-btn{display:none;background:none;border:none;font-family:var(--sans);
+    font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+
+  /* ---------------- HERO ---------------- */
+  header.hero{
+    min-height:100vh;display:flex;align-items:center;position:relative;
+    padding:120px 0 60px;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;width:100%;
+  }
+  .hero-copy h1{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(3.2rem,8vw,6.4rem);
+    line-height:.98;
+    letter-spacing:-.01em;
+  }
+  .hero-copy h1 em{font-style:italic;font-weight:400}
+  .hero-copy .lead{
+    max-width:34ch;margin:28px 0 38px;font-size:1.05rem;color:var(--ink-soft);
+  }
+  .hero-cta{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .btn{
+    font-family:var(--sans);font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;
+    padding:15px 30px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+    cursor:pointer;transition:.35s;
+  }
+  .btn:hover{background:transparent;color:var(--ink)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+  /* seal in hero */
+  .seal{position:relative;justify-self:center;width:min(88%,420px)}
+  .seal img{width:100%;filter:drop-shadow(0 24px 50px rgba(0,0,0,.22))}
+  .seal .ring{
+    position:absolute;inset:-6%;border:1px solid var(--line-faint);border-radius:50%;
+    animation:spin 60s linear infinite;
+  }
+  .seal .ring2{inset:-12%;border-style:dashed;opacity:.5;animation-duration:90s;animation-direction:reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* location tag */
+  .loc{
+    position:absolute;left:32px;bottom:34px;font-size:.68rem;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:12px;
+  }
+  .loc::before{content:"";width:34px;height:1px;background:var(--line)}
+
+  /* ---------------- SECTION SHELL ---------------- */
+  section{padding:120px 0;position:relative}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:60px;gap:24px;flex-wrap:wrap}
+  .sec-head h2{
+    font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5vw,3.6rem);
+    line-height:1;letter-spacing:-.01em;
+  }
+  .sec-head p{max-width:36ch;color:var(--ink-soft);font-size:.98rem}
+  .divider{height:1px;background:var(--line-faint);width:100%}
+
+  /* ---------------- WORK / PORTFOLIO ---------------- */
+  .work{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+  .card{
+    position:relative;overflow:hidden;background:var(--paper-2);
+    aspect-ratio:4/3;border:1px solid var(--line-faint);cursor:pointer;
+  }
+  .card.tall{aspect-ratio:4/5}
+  /* real image or video fills the card */
+  .card .media{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .7s ease;z-index:0;
+  }
+  .card:hover .media{transform:scale(1.05)}
+  /* when a card has media, darken slightly so white text reads */
+  .card.has-media .ph{
+    background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.15) 45%,transparent 75%);
+    z-index:1;
+  }
+  .card.has-media:hover .ph{
+    background:linear-gradient(to top,rgba(0,0,0,.8) 0%,rgba(0,0,0,.25) 50%,transparent 80%);
+  }
+  .card.has-media .cat{color:rgba(255,255,255,.72)}
+  .card.has-media h3{color:#fff}
+  .card.has-media .idx{color:rgba(255,255,255,.7);z-index:2}
+  .card.has-media .go{color:#fff}
+  .card .ph{
+    position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:26px;transition:.5s;
+    background:
+      repeating-linear-gradient(135deg,rgba(0,0,0,.03) 0 2px,transparent 2px 22px),
+      linear-gradient(160deg,var(--paper-2),#cccdc7);
+  }
+  .card:hover .ph{background:
+      repeating-linear-gradient(135deg,rgba(0,0,0,.05) 0 2px,transparent 2px 22px),
+      linear-gradient(160deg,#cfd0ca,#bcbdb7)}
+  .card .idx{
+    position:absolute;top:22px;left:26px;font-family:var(--serif);font-size:1.1rem;
+    font-style:italic;color:var(--ink-soft)
+  }
+  .card .cat{
+    font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);
+    margin-bottom:8px
+  }
+  .card h3{font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.05}
+  .card .go{
+    margin-top:16px;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;
+    opacity:0;transform:translateY(8px);transition:.45s
+  }
+  .card:hover .go{opacity:1;transform:none}
+
+  /* ---------------- SERVICES ---------------- */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line-faint)}
+  .svc{padding:44px 32px 44px 0;border-bottom:1px solid var(--line-faint)}
+  .svc:not(:last-child){border-right:1px solid var(--line-faint);padding-right:32px;padding-left:0}
+  .svc{padding-left:32px}
+  .svc:first-child{padding-left:0}
+  .svc .num{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--ink-soft)}
+  .svc h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:14px 0 12px}
+  .svc p{font-size:.9rem;color:var(--ink-soft)}
+
+  /* ---------------- ABOUT ---------------- */
+  .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+  .about-mark{position:relative;justify-self:center;width:min(80%,320px)}
+  .about-mark img{width:100%;opacity:.95;filter:drop-shadow(0 18px 40px rgba(0,0,0,.18))}
+  .about-copy h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.5vw,3.2rem);
+    line-height:1.05;margin-bottom:24px}
+  .about-copy p{color:var(--ink-soft);margin-bottom:18px;max-width:52ch}
+  .about-copy p em{font-family:var(--serif);font-style:italic;font-size:1.1em;color:var(--ink)}
+
+  /* ---------------- CONTACT ---------------- */
+  .contact{text-align:center}
+  .contact .eyebrow{justify-content:center}
+  .contact h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,7vw,5rem);
+    line-height:1;margin:26px 0 20px}
+  .contact h2 em{font-style:italic}
+  .contact .mail{
+    display:inline-block;font-family:var(--serif);font-size:clamp(1.3rem,3vw,2rem);
+    border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:10px;transition:.35s
+  }
+  .contact .mail:hover{letter-spacing:.02em}
+  .socials{display:flex;gap:30px;justify-content:center;margin-top:44px;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
+  .socials a{position:relative;padding-bottom:3px}
+  .socials a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--ink);transition:width .35s}
+  .socials a:hover::after{width:100%}
+
+  /* ---------------- FOOTER ---------------- */
+  footer{border-top:1px solid var(--line-faint);padding:34px 0}
+  .foot{display:flex;justify-content:space-between;align-items:center;
+    font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+    flex-wrap:wrap;gap:16px}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------------- RESPONSIVE ---------------- */
+  @media(max-width:860px){
+    .nav-links{display:none}
+    .menu-btn{display:block}
+    .hero-grid{grid-template-columns:1fr;gap:50px}
+    .seal{order:-1;width:min(70%,300px)}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .about-mark{order:-1;width:min(60%,240px)}
+    .services{grid-template-columns:1fr}
+    .svc,.svc:not(:last-child){border-right:none;padding:34px 0}
+    .work{grid-template-columns:1fr}
+    .card,.card.tall{aspect-ratio:4/3}
+    .loc{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="brand" href="#top">
+    <img src="assets/logo.png" alt="Lobus Design">
+    <span>Lobus<small>Design</small></span>
+  </a>
+  <div class="nav-links">
+    <a href="#work">Trabalhos</a>
+    <a href="#services">Serviços</a>
+    <a href="#about">Estúdio</a>
+    <a href="#contact">Contato</a>
+  </div>
+  <button class="menu-btn" onclick="document.querySelector('.nav-links').style.display= (this.dataset.o=='1'?'none':'flex'); this.dataset.o=(this.dataset.o=='1'?'0':'1');">Menu</button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">Estúdio de Design · Foz do Iguaçu</span>
+      <h1>Marcas com <em>caráter</em>, feitas para durar.</h1>
+      <p class="lead">Identidade visual, direção de arte e peças gráficas com um olhar minimalista e atenção obsessiva ao detalhe.</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn">Ver portfólio</a>
+        <a href="https://api.whatsapp.com/send?phone=554791598225&text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20seu%20trabalho!" target="_blank" rel="noopener" class="btn ghost">Vamos conversar</a>
+      </div>
+    </div>
+    <div class="seal reveal">
+      <div class="ring"></div>
+      <div class="ring ring2"></div>
+      <img src="assets/logo.png" alt="Selo Lobus Design">
+    </div>
+  </div>
+  <div class="loc">Lat 25°32′S · Long 54°35′W</div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Selecionados</span>
+        <h2>Trabalhos<br>recentes</h2>
+      </div>
+      <p>Uma amostra de projetos de branding e design gráfico. Cada peça começa numa conversa e termina num sistema visual coerente.</p>
+    </div>
+
+    <div class="work">
+
+      <!-- ========================================================= -->
+      <!--  COMO USAR OS CARDS:                                       -->
+      <!--                                                            -->
+      <!--  • Para IMAGEM: descomente a linha <img> e troque o nome  -->
+      <!--    do arquivo. Coloque a imagem na pasta assets/          -->
+      <!--    e adicione a classe "has-media" no card.               -->
+      <!--                                                            -->
+      <!--  • Para VÍDEO: descomente o bloco <video> e troque o nome -->
+      <!--    do arquivo. Coloque o vídeo na pasta assets/ também.   -->
+      <!--                                                            -->
+      <!--  Sem mídia, o card mostra o fundo cinza texturizado.      -->
+      <!-- ========================================================= -->
+
+      <!-- CARD 1 — exemplo com IMAGEM (só troque cataratas-cafe.jpg pelo seu arquivo) -->
+      <div class="card has-media reveal">
+        <img class="media" src="assets/cataratas-cafe.jpg" alt="Cataratas Café">
+        <div class="ph"><span class="idx">01</span>
+          <span class="cat">Identidade Visual</span>
+          <h3>Cataratas Café</h3>
+          <span class="go">Ver projeto →</span></div>
+      </div>
+
+      <!-- CARD 2 — exemplo com VÍDEO (só troque cerveja.mp4 pelo seu arquivo) -->
+      <div class="card tall has-media reveal">
+        <!--
+        <video class="media" autoplay muted loop playsinline>
+          <source src="assets/cerveja.mp4" type="video/mp4">
+        </video>
+        -->
+        <div class="ph"><span class="idx">02</span>
+          <span class="cat">Branding · Embalagem</span>
+          <h3>Iguassu Craft Beer</h3>
+          <span class="go">Ver projeto →</span></div>
+      </div>
+
+      <div class="card tall reveal">
+        <!-- <img class="media" src="assets/revista.jpg" alt="Revista Fronteira"> -->
+        <div class="ph"><span class="idx">03</span>
+          <span class="cat">Editorial</span>
+          <h3>Revista Fronteira</h3>
+          <span class="go">Ver projeto →</span></div>
+      </div>
+
+      <div class="card reveal">
+        <!-- <img class="media" src="assets/studio-mares.jpg" alt="Studio Marés"> -->
+        <div class="ph"><span class="idx">04</span>
+          <span class="cat">Logo · Papelaria</span>
+          <h3>Studio Marés</h3>
+          <span class="go">Ver projeto →</span></div>
+      </div>
+
+      <div class="card reveal">
+        <!-- <img class="media" src="assets/triplice.jpg" alt="Tríplice Turismo"> -->
+        <div class="ph"><span class="idx">05</span>
+          <span class="cat">Social · Direção de Arte</span>
+          <h3>Tríplice Turismo</h3>
+          <span class="go">Ver projeto →</span></div>
+      </div>
+
+      <div class="card reveal">
+        <!-- <img class="media" src="assets/belvedere.jpg" alt="Ateliê Belvedere"> -->
+        <div class="ph"><span class="idx">06</span>
+          <span class="cat">Identidade Visual</span>
+          <h3>Ateliê Belvedere</h3>
+          <span class="go">Ver projeto →</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="services" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">O que faço</span>
+        <h2>Serviços</h2>
+      </div>
+      <p>Do conceito à entrega. Trabalho próximo do cliente para traduzir a essência do negócio em forma, cor e tipografia.</p>
+    </div>
+    <div class="services">
+      <div class="svc reveal">
+        <span class="num">i.</span>
+        <h3>Identidade de Marca</h3>
+        <p>Logotipo, paleta, tipografia e um manual que mantém a marca consistente em qualquer aplicação.</p>
+      </div>
+      <div class="svc reveal">
+        <span class="num">ii.</span>
+        <h3>Design Gráfico</h3>
+        <p>Materiais impressos e digitais — papelaria, embalagem, cardápios, editorial e peças para redes sociais.</p>
+      </div>
+      <div class="svc reveal">
+        <span class="num">iii.</span>
+        <h3>Direção de Arte</h3>
+        <p>Um olhar único e coerente para campanhas, feeds e apresentações que precisam soar como você.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-mark reveal">
+      <img src="assets/logo.png" alt="Monograma Lobus Design">
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">O estúdio</span>
+      <h2>Design que respira o mesmo ar das três fronteiras.</h2>
+      <p>A <em>Lobus Design</em> nasceu em Foz do Iguaçu com uma ideia simples: boas marcas não gritam, elas permanecem. Trabalho com poucos projetos por vez para dar a cada um o cuidado que ele merece.</p>
+      <p>O minimalismo aqui não é ausência — é intenção. Cada linha, espaço e detalhe existe por um motivo, como no selo que dá nome ao estúdio.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <span class="eyebrow reveal">Próximo projeto</span>
+    <h2 class="reveal">Vamos criar algo<br><em>memorável</em>.</h2>
+    <p class="reveal" style="color:var(--ink-soft);max-width:44ch;margin:0 auto 8px">Conte-me sobre sua marca. Respondo pelo WhatsApp em até um dia útil.</p>
+    <a class="mail reveal" href="https://api.whatsapp.com/send?phone=554791598225&text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20seu%20trabalho!" target="_blank" rel="noopener">(47) 9159-8225</a>
+    <div class="socials reveal">
+      <a href="https://www.instagram.com/lobus_design/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://api.whatsapp.com/send?phone=554791598225&text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20seu%20trabalho!" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Lobus Design</span>
+    <span>Foz do Iguaçu · Paraná · Brasil</span>
+  </div>
+</footer>
+
+<script>
+  // nav shadow
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30));
+  // reveal
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+  }),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transitionDelay=(i%3*70)+'ms';io.observe(el);
+  });
+</script>
+</body>
+</html>
